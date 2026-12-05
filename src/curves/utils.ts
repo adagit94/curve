@@ -97,20 +97,20 @@ export const getInterpolatedValue = (axis: "x" | "y", value: number, values: [nu
     const fromAxisIndex = axis === "x" ? 0 : 1
     const forAxisIndex = axis === "x" ? 1 : 0
 
-    let vals: [[number, number], [number, number]] | undefined
+    let range: [[number, number], [number, number]] | undefined
 
     for (let i = 1; i < values.length; i++) {
         const v1 = values[i - 1]
         const v2 = values[i]
 
-        if ((value >= v1[fromAxisIndex] && value <= v2[fromAxisIndex]) || (value <= v1[fromAxisIndex] && value >= v2[fromAxisIndex])) {
-            vals = [v1, v2]
+        if ((value >= v1[fromAxisIndex] && value < v2[fromAxisIndex]) || (value <= v1[fromAxisIndex] && value > v2[fromAxisIndex])) {
+            range = [v1, v2]
             break
         }
     }
 
-    if (vals) {
-        const [v1, v2] = vals
+    if (range) {
+        const [v1, v2] = range
 
         const fromInterval = v2[fromAxisIndex] - v1[fromAxisIndex]
         const fromIntervalRatio = (value - v1[fromAxisIndex]) / fromInterval
