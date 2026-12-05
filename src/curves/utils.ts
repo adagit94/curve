@@ -1,4 +1,4 @@
-import { CyclicOptionals } from "./2d.js";
+import type { CyclicOptionals } from "./2d.js";
 import { clamp } from "../helpers.js";
 
 type CyclicCommonSettings = {

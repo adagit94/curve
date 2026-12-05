@@ -1,4 +1,4 @@
-import { Cyclic } from "./2d.js";
+import type { Cyclic } from "./2d.js";
 
 export type Values = (number | [number, number])[];
 type Optionals = Partial<{
@@ -28,8 +28,13 @@ export default class Curve<F extends Cyclic> {
 
     public tick = (tPerSegment: number, y: number) => {
         const cycle = this.#f(tPerSegment, y, this.#points, 1, { tOffset: this.#tOffset, includeOrigin: this.#tOffset === 0, ...this.#optionals });
+        const lastPoint = cycle.at(-1)
 
-        this.#tOffset = cycle.at(-1)[0];
+        if (lastPoint === undefined) {
+            throw new Error("tick: no cycle data returned from the passed function.")
+        }
+        
+        this.#tOffset = lastPoint[0];
         this.#cycles.push(...cycle);
 
         return structuredClone(cycle);
